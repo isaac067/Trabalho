@@ -9,32 +9,32 @@ print_r($conexao);
 exit;
 */
 
-require_once("modelo/ClientePF.php");
+require_once("modelo/tripulante.php");
 require_once("dao/ClienteDAO.php");
 
 $clienteDAO = new ClienteDAO();
 
 do {
-    echo "\n\n---CADASTRO DE CLIENTES----\n";
-    echo "1- Inserir Cliente PF\n";
-    echo "2- Inserir Cliente PJ\n";
-    echo "3- Listar\n";
-    echo "4- Buscar\n";
-    echo "5- Excluir\n";
-    echo "0- Sair\n";
+    echo "\n\n---CADASTRO DE AMONG US----\n";
+    echo "1- Inserir Tripulantes\n";
+    echo "2- Inserir Impostor\n";
+    echo "3- Listar Todos\n";
+    echo "4- Buscar Tripulação Inteira\n";
+    echo "5- Expulsar da Nave\n";
+    echo "0- End Game\n";
 
     $opcao = readline("Informe a opção: ");
 
     switch($opcao) {
         case 1:
             //Inserir
-            $clientePF = new ClientePF();
-            $clientePF->setNomeCompleto(readline("Informe o nome completo: "));
-            $clientePF->setNomeSocial(readline("Informe o nome social: "));
-            $clientePF->setCpf(readline("Informe o CPF: "));
-            $clientePF->setEmail(readline("Informe o e-mail: "));
+            $tripulante = new Tripulante();
+            $tripulante->setNomeCompleto(readline("Informe a Cor do Among: "));
+            $tripulante->setNomeSocial(readline("Informe o Nome do Among: "));
+            $tripulante->setCpf(readline("Informe seu objetivo: "));
+            $tripulante->setEmail(readline("Informe suas tasks: "));
 
-            $clienteDAO->inserir($clientePF);            
+            $clienteDAO->inserir($tripulante);            
             break;
 
         case 2:
