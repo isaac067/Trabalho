@@ -9,13 +9,13 @@ print_r($conexao);
 exit;
 */
 
-require_once("modelo/tripulante.php");
-require_once("dao/ClienteDAO.php");
+require_once("modelo/Among.php");
+require_once("dao/AmongDAO.php");
 
-$clienteDAO = new ClienteDAO();
+$clienteDAO = new AmongDAO();
 
 do {
-    echo "\n\n---CADASTRO DE AMONG US----\n";
+    echo "\n\n===ඞCADASTRO DE AMONG USඞ====\n";
     echo "1- Inserir Tripulantes\n";
     echo "2- Inserir Impostor\n";
     echo "3- Listar Todos\n";
@@ -29,22 +29,22 @@ do {
         case 1:
             //Inserir
             $tripulante = new Tripulante();
-            $tripulante->setNomeCompleto(readline("Informe a Cor do Among: "));
+            $tripulante->setCor(readline("Informe a Cor do Among: "));
             $tripulante->setNomeSocial(readline("Informe o Nome do Among: "));
-            $tripulante->setCpf(readline("Informe seu objetivo: "));
-            $tripulante->setEmail(readline("Informe suas tasks: "));
+            $tripulante->setObj(readline("Informe seu objetivo: "));
+            $tripulante->setTask(readline("Informe suas task: "));
 
             $clienteDAO->inserir($tripulante);            
             break;
 
         case 2:
-            $clientePJ = new ClientePJ();
-            $clientePJ->setRazaoSocial(readline("Informe a razão social: "));
-            $clientePJ->setNomeSocial(readline("Informe o nome social: "));
-            $clientePJ->setCnpj(readline("Informe o CNPJ: "));
-            $clientePJ->setEmail(readline("Informe o e-mail: "));
+            $impostor = new Impostor();
+            $impostor->setRazaoSocial(readline("Informe a Cor do Among: "));
+            $impostor->setNomeSocial(readline("Informe o Nome do Among: "));
+            $impostor->setCnpj(readline("Informe seu objetivo: "));
+            $impostor->setTask(readline("Informe sua task falsa: "));
 
-            $clienteDAO->inserir($clientePJ);
+            $clienteDAO->inserir($impostor);
             break;
 
         case 3:
@@ -58,32 +58,32 @@ do {
 
         case 4:
             //Buscar
-            $id = readline("Qual ID deseja buscar: ");
+            $id = readline("Qual Among deseja buscar: ");
             $cliente = $clienteDAO->buscarPorId($id);
 
             if($cliente != null)
                 echo $cliente . "\n";
             else
-                echo "Cliente não encontrado  \n";
+                echo "Among não encontrado  \n";
 
             break;
 
            case 5:
             //Excluir
-            $id = readline("Qual o ID do Cliente: ");
+            $id = readline("Qual o ID do Among: ");
             $cliente = $clienteDAO->buscarPorId($id);
 
             if($cliente != null){
-               $cliente = $clienteDAO->excluir($id);
-               echo "Cliente excluido com sucesso\n";
+               $Among = $clienteDAO->excluir($id);
+               echo "Among expulso com sucesso\n";
             }
             else
-                echo "Cliente não encontrado\n";
+                echo "Among não encontrado\n";
             
             break;
 
         case 0:
-            echo "Programa encerrado!\n";
+            echo "Fim de Jogo!\n";
             break;
 
         default:
